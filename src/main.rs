@@ -4,9 +4,9 @@ use std::io;
 fn main() {
     let mut data = HashMap::new();
 
-    while true{
+    loop {
         let mut buf = String::new();
-        io::stdin().read_line(&mut buf);
+        io::stdin().read_line(&mut buf).expect("failed to read stdin");
 
 
 
@@ -27,7 +27,18 @@ fn main() {
             },
             Some("delete") => {
                 let key = parts.next();
-                data.remove(key.expect("REASON"));
+                match key{
+                    Some(k) =>{
+                        let deleted = data.remove(k);
+                        match deleted{
+                            Some(d) => {
+                                println!("Deleted: {d}");
+                            },
+                            _ => println!("No value found"),
+                        }
+                    }
+                    _ => println!("usage ..."),
+                }
             }
             Some("get") => {
                 let key = parts.next();
@@ -41,7 +52,7 @@ fn main() {
                     _ => println!("usage ..."),
                 }
             }
-            Some(other) => println!("unknwon: {other}"),
+            Some(other) => println!("unknown: {other}"),
             None => println!("Empty line"),
         }
     }
