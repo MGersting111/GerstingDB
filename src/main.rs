@@ -1,9 +1,9 @@
-use std::collections::HashMap;
 use std::io;
+mod store;
+use store::Store;
 
 fn main() {
-    let mut data = HashMap::new();
-
+    let mut data = Store::new();
     loop {
         let mut buf = String::new();
         io::stdin().read_line(&mut buf).expect("failed to read stdin");
@@ -20,7 +20,7 @@ fn main() {
                 let value = parts.next();
                 match(key, value){
                     (Some(k), Some(v)) => {
-                        data.insert(k.to_string(), v.to_string());
+                        data.put(k.as_bytes().to_vec(), v.as_bytes().to_vec());
                     }
                     _ => println!("usage ..."),
                 }
@@ -29,10 +29,10 @@ fn main() {
                 let key = parts.next();
                 match key{
                     Some(k) =>{
-                        let deleted = data.remove(k);
+                        let deleted = data.delete(k.as_bytes());
                         match deleted{
                             Some(d) => {
-                                println!("Deleted: {d}");
+                                println!("Deleted: {}", String::from_utf8_lossy(&d));
                             },
                             _ => println!("No value found"),
                         }
@@ -44,8 +44,8 @@ fn main() {
                 let key = parts.next();
                 match key{
                     Some(k) => {
-                        match data.get(k){
-                            Some(v) => println!("{v}"),
+                        match data.get(k.as_bytes()){
+                            Some(v) => println!("{}", String::from_utf8_lossy(v)),
                             None => println!("nothing found"),
                         }
                     }
