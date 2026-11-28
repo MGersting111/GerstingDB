@@ -1,4 +1,5 @@
 use std::io;
+mod log;
 mod store;
 use store::Store;
 
